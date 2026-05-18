@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | Aureus Law Offices</title>
+  <meta name="description" content="Learn about Aureus Law Offices — our history, vision, mission, and values. Led by Senior Advocate Ms. Naushina Afrin Ali in Bilaspur, Chhattisgarh."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ── ABOUT PAGE ── */
+    .about-story { background: var(--white); }
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+    .story-img img {
+      width: 100%;
+      height: 550px;
+      object-fit: cover;
+    }
+    .story-img-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: rgba(13,20,33,0.9);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: var(--white);
+      backdrop-filter: blur(10px);
+    }
+    .story-img-badge strong { color: var(--gold); display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .story-img-badge span { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    .story-text p {
+      font-size: 1rem;
+      color: var(--text-body);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    /* VISION MISSION */
+    .vision-mission {
+      background: var(--navy);
+      padding: 96px 0;
+    }
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .vm-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+    .vm-icon {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .vm-card h2 {
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .vm-card p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.85;
+    }
+
+    /* MISSION LIST */
+    .mission-list { margin-top: 20px; }
+    .mission-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .mission-list li:last-child { border-bottom: none; }
+    .mission-list li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 10px;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* CORE VALUES */
+    .core-values { background: var(--cream); }
+    .values-header { text-align: center; margin-bottom: 64px; }
+    .values-header .divider { margin: 0 auto 32px; }
+    .values-header .section-sub { margin: 0 auto; }
+
+    .values-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .val-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+    }
+    .val-card:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .val-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.05));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 20px;
+    }
+    .val-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .val-card p { font-size: 13.5px; color: var(--gray); line-height: 1.7; }
+
+    /* MILESTONES */
+    .milestones { background: var(--white); }
+    .milestones-header { text-align: center; margin-bottom: 64px; }
+    .milestones-header .divider { margin: 0 auto 32px; }
+
+    .timeline {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-light));
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 0;
+      margin-bottom: 48px;
+      align-items: start;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-content {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      border: 1px solid var(--gray-light);
+      transition: var(--transition);
+    }
+    .timeline-content:hover { box-shadow: var(--shadow); border-color: var(--gold); }
+    .timeline-content h4 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+    .timeline-content p { font-size: 13.5px; color: var(--gray); }
+
+    .timeline-dot {
+      width: 16px; height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin: 20px auto 0;
+      box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    .timeline-item.right .timeline-content { grid-column: 3; }
+    .timeline-item.right .timeline-year { grid-column: 1; grid-row: 1; }
+    .timeline-item.right .timeline-dot { grid-column: 2; grid-row: 1; }
+
+    @media (max-width: 900px) {
+      .about-story-grid { grid-template-columns: 1fr; }
+      .story-img { display: none; }
+      .vm-grid { grid-template-columns: 1fr; }
+      .values-cards { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 20px; }
+      .timeline-item { grid-template-columns: 40px 1fr; }
+      .timeline-dot { margin: 20px 0 0; }
+      .timeline-year { display: none; }
+      .timeline-item.right .timeline-content { grid-column: 2; grid-row: 1; }
+      .timeline-item.right .timeline-year { display: none; }
+      .timeline-item.right .timeline-dot { grid-column: 1; }
+    }
+    @media (max-width: 600px) {
+      .values-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-name">AUREUS</span>
+      <span class="logo-sub">Law Offices</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="practice-areas.html">Practice Areas</a></li>
+      <li><a href="team.html">Our Team</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>About Us</span>
+      </div>
+      <h1>About <span>Aureus</span> Law Offices</h1>
+      <p>A distinguished law firm built on integrity, professionalism, and an unwavering commitment to excellence in legal practice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="about-story section-pad">
+  <div class="container">
+    <div class="about-story-grid">
+      <div class="story-img reveal">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=550&fit=crop&auto=format" alt="Aureus Law Offices Chambers"/>
+        <div class="story-img-badge">
+          <strong>Senior Advocate</strong>
+          <span>High Court of Chhattisgarh</span>
+        </div>
+      </div>
+      <div class="story-text reveal reveal-delay-2">
+        <span class="tag">Our Story</span>
+        <h2 class="section-title">The Aureus <span>Journey</span></h2>
+        <div class="divider"></div>
+        <p>
+          The law offices of <strong>Ms. Naushina Afrin Ali</strong> were initially established in Bilaspur, Chhattisgarh, steadily building a reputation for rigorous legal practice and client-focused representation. Through years of dedicated service, the firm evolved into what is today known as <strong>AUREUS Law Offices</strong>.
+        </p>
+        <p>
+          In 2026, Ms. Naushina Afrin Ali was designated as a <strong>Senior Advocate by the High Court for the State of Chhattisgarh</strong> — a prestigious recognition that reflects her decades of exceptional advocacy and legal acumen. Following this designation, she established a separate chamber, while AUREUS Law Offices continues under her able leadership.
+        </p>
+        <p>
+          Aureus Legal Chambers is a full-service law firm committed to delivering strategic, solution-oriented, and client-centric legal services across diverse practice areas. The Firm combines legal acumen with practical commercial understanding to offer effective and result-oriented solutions.
+        </p>
+        <p>
+          With a strong commitment to ethical practice and professional excellence, Aureus Legal Chambers strives to build enduring relationships with clients through trust, responsiveness, and quality legal representation.
+        </p>
+        <a href="team.html" class="btn btn-gold" style="margin-top:16px;">Meet Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="vision-mission">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:56px;" class="reveal">
+      <span class="tag" style="color:var(--gold-light);">Our Purpose</span>
+      <h2 class="section-title" style="color:var(--white);">Vision &amp; <span>Mission</span></h2>
+      <div class="divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card reveal reveal-delay-1">
+        <span class="vm-icon">🔭</span>
+        <h2>Our Vision</h2>
+        <p>To emerge as a trusted and distinguished law firm known for excellence in advocacy, integrity in practice, and innovative legal solutions that serve our clients and strengthen the justice system.</p>
+      </div>
+      <div class="vm-card reveal reveal-delay-2">
+        <span class="vm-icon">🎯</span>
+        <h2>Our Mission</h2>
+        <ul class="mission-list">
+          <li>To provide efficient, ethical, and effective legal services.</li>
+          <li>To uphold the highest standards of professionalism and confidentiality.</li>
+          <li>To deliver practical and commercially viable legal solutions.</li>
+          <li>To ensure accessible, responsive, and client-focused representation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="core-values section-pad">
+  <div class="container">
+    <div class="values-header reveal">
+      <span class="tag">What We Stand For</span>
+      <h2 class="section-title">Our Core <span>Values</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">The principles that guide every case we take, every brief we write, and every client we serve.</p>
+    </div>
+    <div class="values-cards">
+      <div class="val-card reveal reveal-delay-1">
+        <div class="val-icon">🏛</div>
+        <h3>Integrity</h3>
+        <p>We uphold the highest ethical standards in every engagement, maintaining absolute transparency with our clients and the courts.</p>
+      </div>
+      <div class="val-card reveal reveal-delay-2">
+        <div class="val-icon">⚡</div>
+        <h3>Excellence</h3>
+        <p>Our team pursues academic and professional excellence, bringing the best legal minds to every matter we handle.</p>
+      </div>
+      <div class="val-card reveal reveal-delay-3">
+        <div class="val-icon">🤝</div>
+        <h3>Dedication</h3>
+        <p>We are fully committed to our clients' goals — delivering timely, strategic, and result-oriented legal representation.</p>
+      </div>
+      <div class="val-card reveal reveal-delay-4">
+        <div class="val-icon">🔒</div>
+        <h3>Confidentiality</h3>
+        <p>Client confidentiality is sacred to us. Every detail shared is protected with the utmost discretion and professionalism.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="milestones section-pad" style="background:var(--white);">
+  <div class="container">
+    <div class="milestones-header reveal">
+      <span class="tag">Our Journey</span>
+      <h2 class="section-title">Key <span>Milestones</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-content">
+          <h4>Firm Established</h4>
+          <p>Ms. Naushina Afrin Ali establishes her law practice in Bilaspur, Chhattisgarh, building a foundation of excellence in litigation and advisory services.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Founded</div>
+      </div>
+      <div class="timeline-item right reveal reveal-delay-1">
+        <div class="timeline-year">Growth</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Team Expansion</h4>
+          <p>The firm grows to 25+ legal professionals, expanding practice areas to cover corporate, real estate, arbitration, and constitutional matters.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-content">
+          <h4>AUREUS Law Offices — Rebranded</h4>
+          <p>The firm evolves into AUREUS Law Offices in 2026, reflecting its expanded capabilities and full-service legal mandate.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2026</div>
+      </div>
+      <div class="timeline-item right reveal reveal-delay-3">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4>Senior Advocate Designation</h4>
+          <p>Ms. Naushina Afrin Ali is designated as Senior Advocate by the High Court of Chhattisgarh — a landmark recognition of her outstanding contributions to the legal profession.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="tag" style="color:var(--navy);">Begin Your Legal Journey</span>
+    <h2>Trusted Counsel, Proven Results</h2>
+    <p>Reach out to Aureus Law Offices for a confidential consultation with our experienced team of advocates.</p>
+    <a href="contact.html" class="btn btn-white">Get in Touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-name">AUREUS</span>
+        <span class="logo-sub">Law Offices</span>
+        <p>A premier full-service law firm committed to delivering strategic, solution-oriented, and client-centric legal services with integrity and excellence.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About the Firm</a></li>
+          <li><a href="practice-areas.html">Practice Areas</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="practice-areas.html#litigation">Litigation</a></li>
+          <li><a href="practice-areas.html#arbitration">Arbitration</a></li>
+          <li><a href="practice-areas.html#real-estate">Real Estate</a></li>
+          <li><a href="practice-areas.html#corporate">Corporate &amp; Commercial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <div class="icon">📍</div>
+          <div class="info"><strong>Office Address</strong>Bilaspur, Chhattisgarh, India</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon">📞</div>
+          <div class="info"><strong>Phone</strong>Contact us for details</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon">✉</div>
+          <div class="info"><strong>Email</strong>info@aureuslaw.in</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Aureus Law Offices. All rights reserved.</span>
+      <span>Designed with ⚖ for Justice</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

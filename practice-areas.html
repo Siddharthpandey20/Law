@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practice Areas | Aureus Law Offices</title>
+  <meta name="description" content="Aureus Law Offices offers comprehensive legal services in Litigation, Arbitration, Real Estate, and Corporate & Commercial law across India."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* PRACTICE AREAS PAGE */
+    .pa-overview {
+      background: var(--cream);
+      padding: 80px 0;
+    }
+    .pa-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .pa-mini-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid var(--gray-light);
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: block;
+    }
+    .pa-mini-card:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .pa-mini-card:hover .pa-mini-icon { background: rgba(201,168,76,0.15); }
+    .pa-mini-card:hover h4 { color: var(--white); }
+    .pa-mini-card:hover p { color: rgba(255,255,255,0.6); }
+    .pa-mini-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 16px;
+      transition: var(--transition);
+    }
+    .pa-mini-card h4 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; transition: var(--transition); }
+    .pa-mini-card p { font-size: 13px; color: var(--gray); transition: var(--transition); }
+
+    /* PRACTICE DETAIL SECTIONS */
+    .pa-section {
+      padding: 96px 0;
+    }
+    .pa-section:nth-child(odd) { background: var(--white); }
+    .pa-section:nth-child(even) { background: var(--cream); }
+
+    .pa-section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .pa-section-grid.reverse { direction: rtl; }
+    .pa-section-grid.reverse > * { direction: ltr; }
+
+    .pa-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.1);
+      line-height: 1;
+      margin-bottom: -20px;
+    }
+
+    .pa-icon-large {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .pa-text h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 20px; }
+    .pa-text p {
+      font-size: 1rem;
+      color: var(--text-body);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .sub-practice {
+      margin-top: 32px;
+    }
+    .sub-practice h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .sub-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sub-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-body);
+      padding: 10px 14px;
+      background: rgba(201,168,76,0.05);
+      border-radius: var(--radius);
+      border-left: 2px solid var(--gold);
+    }
+    .sub-list li::before { content: '▸'; color: var(--gold); font-size: 12px; flex-shrink: 0; }
+
+    .pa-visual {
+      position: relative;
+    }
+    .pa-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .pa-img img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+    .pa-quote {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      max-width: 260px;
+    }
+    .pa-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.6;
+    }
+    .pa-quote span {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 10px;
+      display: block;
+      font-style: normal;
+    }
+
+    /* SECTORS */
+    .sectors-section {
+      background: var(--navy);
+      padding: 80px 0;
+    }
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .sector-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 40px;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .sector-chip:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold-light); }
+
+    @media (max-width: 1100px) {
+      .pa-overview-grid { grid-template-columns: 1fr 1fr; }
+      .sectors-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .pa-section-grid { grid-template-columns: 1fr; }
+      .pa-section-grid.reverse { direction: ltr; }
+      .pa-visual { display: none; }
+      .pa-quote { display: none; }
+    }
+    @media (max-width: 600px) {
+      .pa-overview-grid { grid-template-columns: 1fr; }
+      .sub-list { grid-template-columns: 1fr; }
+      .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-name">AUREUS</span>
+      <span class="logo-sub">Law Offices</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="practice-areas.html" class="active">Practice Areas</a></li>
+      <li><a href="team.html">Our Team</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Practice Areas</span>
+      </div>
+      <h1>Our <span>Practice Areas</span></h1>
+      <p>Comprehensive legal expertise across litigation, arbitration, corporate, and real estate — delivered with precision and integrity by our seasoned advocates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW NAV -->
+<section class="pa-overview">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:48px;" class="reveal">
+      <span class="tag">Jump To</span>
+      <h2 class="section-title">Core <span>Practice Areas</span></h2>
+      <div class="divider" style="margin: 0 auto;"></div>
+    </div>
+    <div class="pa-overview-grid">
+      <a href="#litigation" class="pa-mini-card reveal reveal-delay-1">
+        <div class="pa-mini-icon">⚖️</div>
+        <h4>Litigation</h4>
+        <p>Courts &amp; Tribunals</p>
+      </a>
+      <a href="#arbitration" class="pa-mini-card reveal reveal-delay-2">
+        <div class="pa-mini-icon">🤝</div>
+        <h4>Arbitration</h4>
+        <p>Domestic &amp; International</p>
+      </a>
+      <a href="#real-estate" class="pa-mini-card reveal reveal-delay-3">
+        <div class="pa-mini-icon">🏢</div>
+        <h4>Real Estate</h4>
+        <p>Property &amp; Transactions</p>
+      </a>
+      <a href="#corporate" class="pa-mini-card reveal reveal-delay-4">
+        <div class="pa-mini-icon">💼</div>
+        <h4>Corporate &amp; Commercial</h4>
+        <p>Advisory &amp; Transactions</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LITIGATION -->
+<section class="pa-section" id="litigation">
+  <div class="container">
+    <div class="pa-section-grid">
+      <div class="pa-text reveal">
+        <div class="pa-number">01</div>
+        <div class="pa-icon-large">⚖️</div>
+        <span class="tag">Practice Area</span>
+        <h2>Litigation</h2>
+        <div class="divider"></div>
+        <p>
+          The office advises and represents individuals and corporates in the resolution of civil, commercial, criminal (economic offences), and constitutional law disputes through litigation before various courts and tribunals.
+        </p>
+        <p>
+          We appear before courts and tribunals in Chhattisgarh, Telangana, and Andhra Pradesh, and for certain matters, before the <strong>Supreme Court of India</strong>.
+        </p>
+        <div class="sub-practice">
+          <h4>Key Litigation Domains</h4>
+          <ul class="sub-list">
+            <li>Civil Disputes</li>
+            <li>Corporate Law Matters</li>
+            <li>Constitutional Law</li>
+            <li>Debt Recovery</li>
+            <li>Contractual Disputes</li>
+            <li>White Collar Crimes</li>
+            <li>Direct &amp; Indirect Taxation</li>
+            <li>Foreign Direct Investments</li>
+            <li>Intellectual Property Rights</li>
+            <li>Revenue Laws</li>
+            <li>Regulatory Disputes</li>
+            <li>Winding-Up Petitions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pa-visual reveal reveal-delay-2">
+        <div class="pa-img">
+          <img src="https://images.unsplash.com/photo-1593115057322-e94b77572f20?w=600&h=460&fit=crop&auto=format" alt="Litigation — Aureus Law Offices"/>
+        </div>
+        <div class="pa-quote">
+          <p>"Meticulous preparation, sharp advocacy, decisive results."</p>
+          <span>— Aureus Litigation Practice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARBITRATION -->
+<section class="pa-section" id="arbitration">
+  <div class="container">
+    <div class="pa-section-grid reverse">
+      <div class="pa-text reveal">
+        <div class="pa-number">02</div>
+        <div class="pa-icon-large">🤝</div>
+        <span class="tag">Practice Area</span>
+        <h2>Arbitration</h2>
+        <div class="divider"></div>
+        <p>
+          The office regularly advises clients in matters relating to domestic and international commercial arbitrations. We have handled various arbitrations for corporates, PSUs, and individuals across diverse sectors.
+        </p>
+        <p>
+          Our arbitration team brings deep expertise in structuring claims, managing procedures, and securing favourable awards in high-stakes commercial disputes.
+        </p>
+        <div class="sub-practice">
+          <h4>Sectors Covered</h4>
+          <ul class="sub-list">
+            <li>Construction</li>
+            <li>Railways</li>
+            <li>Renewable Energy</li>
+            <li>Highways</li>
+            <li>Residential Projects</li>
+            <li>Commercial Real Estate</li>
+            <li>Ports &amp; Logistics</li>
+            <li>PSU Disputes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pa-visual reveal reveal-delay-2">
+        <div class="pa-img">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=460&fit=crop&auto=format" alt="Arbitration — Aureus Law Offices"/>
+        </div>
+        <div class="pa-quote">
+          <p>"Strategic counsel for complex commercial disputes."</p>
+          <span>— Aureus Arbitration Practice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL ESTATE -->
+<section class="pa-section" id="real-estate">
+  <div class="container">
+    <div class="pa-section-grid">
+      <div class="pa-text reveal">
+        <div class="pa-number">03</div>
+        <div class="pa-icon-large">🏢</div>
+        <span class="tag">Practice Area</span>
+        <h2>Real Estate</h2>
+        <div class="divider"></div>
+        <p>
+          The office advises on matters related to acquisition, sale, and lease of property. Our real estate practice spans the full transaction lifecycle — from initial due diligence to final registration.
+        </p>
+        <p>
+          We assist domestic and international clients with complex real estate transactions, ensuring compliance with all applicable local regulations.
+        </p>
+        <div class="sub-practice">
+          <h4>Services Offered</h4>
+          <ul class="sub-list">
+            <li>Title Diligence &amp; Reports</li>
+            <li>Land-Use Regulations</li>
+            <li>Stamp Duty Advisory</li>
+            <li>Registration Formalities</li>
+            <li>Investment Agreements</li>
+            <li>Shareholders Agreements</li>
+            <li>Property Transfer Docs</li>
+            <li>Lease Agreements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pa-visual reveal reveal-delay-2">
+        <div class="pa-img">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=460&fit=crop&auto=format" alt="Real Estate — Aureus Law Offices"/>
+        </div>
+        <div class="pa-quote">
+          <p>"End-to-end property law advisory you can rely on."</p>
+          <span>— Aureus Real Estate Practice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE & COMMERCIAL -->
+<section class="pa-section" id="corporate">
+  <div class="container">
+    <div class="pa-section-grid reverse">
+      <div class="pa-text reveal">
+        <div class="pa-number">04</div>
+        <div class="pa-icon-large">💼</div>
+        <span class="tag">Practice Area</span>
+        <h2>Corporate &amp; Commercial</h2>
+        <div class="divider"></div>
+        <p>
+          The office offers clients comprehensive general corporate advice and prepares all required documentation. We assist in contract law matters, company incorporation, foreign and domestic investment advisory, vendor contracts, and commercial transactions.
+        </p>
+        <p>
+          Our corporate team partners with businesses — from startups to large enterprises — providing tailored strategic counsel at every stage of their corporate journey.
+        </p>
+        <div class="sub-practice">
+          <h4>Services Offered</h4>
+          <ul class="sub-list">
+            <li>Company Incorporation</li>
+            <li>Contract Drafting &amp; Review</li>
+            <li>Foreign Investment Advisory</li>
+            <li>Domestic Investment Issues</li>
+            <li>Vendor Contracts</li>
+            <li>Trade &amp; Commercial Contracts</li>
+            <li>Mergers &amp; Acquisitions</li>
+            <li>Corporate Governance</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pa-visual reveal reveal-delay-2">
+        <div class="pa-img">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=460&fit=crop&auto=format" alt="Corporate — Aureus Law Offices"/>
+        </div>
+        <div class="pa-quote">
+          <p>"Commercially astute legal counsel for business success."</p>
+          <span>— Aureus Corporate Practice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors-section">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <span class="tag" style="color:var(--gold-light);">Industries We Serve</span>
+      <h2 class="section-title" style="color:var(--white);">Sectors &amp; <span>Industries</span></h2>
+      <div class="divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="sectors-grid">
+      <div class="sector-chip reveal">🏭 Manufacturing</div>
+      <div class="sector-chip reveal reveal-delay-1">⚡ Energy &amp; Power</div>
+      <div class="sector-chip reveal reveal-delay-2">🚆 Railways</div>
+      <div class="sector-chip reveal reveal-delay-3">🛣 Highways</div>
+      <div class="sector-chip reveal reveal-delay-4">🏗 Construction</div>
+      <div class="sector-chip reveal">🏢 Real Estate</div>
+      <div class="sector-chip reveal reveal-delay-1">✈️ Airports</div>
+      <div class="sector-chip reveal reveal-delay-2">⛏ Mining</div>
+      <div class="sector-chip reveal reveal-delay-3">🌊 Ports</div>
+      <div class="sector-chip reveal reveal-delay-4">🏛 Government/PSU</div>
+      <div class="sector-chip reveal">🌱 Renewable Energy</div>
+      <div class="sector-chip reveal reveal-delay-1">💡 Natural Gas</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="tag" style="color:var(--navy);">Speak to an Expert</span>
+    <h2>Need Legal Counsel? We're Here.</h2>
+    <p>Whatever your legal challenge, Aureus Law Offices has the expertise to navigate it. Contact us for a confidential consultation.</p>
+    <a href="contact.html" class="btn btn-white">Schedule a Consultation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-name">AUREUS</span>
+        <span class="logo-sub">Law Offices</span>
+        <p>A premier full-service law firm committed to delivering strategic, solution-oriented, and client-centric legal services with integrity and excellence.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About the Firm</a></li>
+          <li><a href="practice-areas.html">Practice Areas</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#litigation">Litigation</a></li>
+          <li><a href="#arbitration">Arbitration</a></li>
+          <li><a href="#real-estate">Real Estate</a></li>
+          <li><a href="#corporate">Corporate &amp; Commercial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <div class="icon">📍</div>
+          <div class="info"><strong>Office Address</strong>Bilaspur, Chhattisgarh, India</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon">📞</div>
+          <div class="info"><strong>Phone</strong>Contact us for details</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="icon">✉</div>
+          <div class="info"><strong>Email</strong>info@aureuslaw.in</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Aureus Law Offices. All rights reserved.</span>
+      <span>Designed with ⚖ for Justice</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
